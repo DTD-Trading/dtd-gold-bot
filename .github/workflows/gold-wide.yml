@@ -1,0 +1,33 @@
+name: DTD gold 4h paper bot (wide variant)
+on:
+  schedule:
+    - cron: "25 0,4,8,12,16,20 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: gold-bot-wide
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Process new candles
+        run: python trend4h_paper.py once
+        env: {STOP_M: "4", TGT_M: "8", TAG: "_wide"}
+      - name: Print summary
+        run: python trend4h_paper.py summary | tee data/summary_wide.txt
+        env: {STOP_M: "4", TGT_M: "8", TAG: "_wide"}
+      - name: Save results
+        run: |
+          git config user.name "dtd-gold-bot-wide"
+          git config user.email "dtd-gold-bot@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || git commit -m "paper bot update $(date -u +%Y-%m-%d\ %H:%M) UTC"
+          git pull --rebase
+          git push
