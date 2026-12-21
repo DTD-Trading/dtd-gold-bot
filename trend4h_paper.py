@@ -66,9 +66,10 @@ class bt:   # settings copied from backtest.py
 # PAPER ONLY. 4h trend breakout, stop 3 ATR / target 6 ATR, fee 0.16% round trip.
 # Forward-only: it never backfills history, it starts from the last closed candle.
 PAIRS = bt.PAIRS
-STOP_M, TGT_M, FEE, SEC = 3.0, 6.0, 0.0016, 14400
-STATE = os.path.join(HERE, "data", "trend4h_paper_state.json")
-TRADES = os.path.join(HERE, "data", "trend4h_paper_trades.csv")
+STOP_M, TGT_M, FEE, SEC = float(os.environ.get("STOP_M", "3")), float(os.environ.get("TGT_M", "6")), 0.0016, 14400
+TAG = os.environ.get("TAG", "")   # empty = main gold bot; "_wide" = wider-stop variant
+STATE = os.path.join(HERE, "data", f"trend4h_paper_state{TAG}.json")
+TRADES = os.path.join(HERE, "data", f"trend4h_paper_trades{TAG}.csv")
 PIDF = os.path.join(HERE, "data", "trend4h_paper.pid")
 COLS = ["opened_utc", "closed_utc", "pair", "side", "result", "entry", "exit",
         "pnl_pct_after_fee", "hours_held", "funding_rate_avg", "funding_est_pct", "pnl_pct_after_funding"]
