@@ -1,2 +1,2 @@
 closed trades: 0
-open now: none
+open now: XAU_USDT SHORT @ 3602.16
