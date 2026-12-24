@@ -1,0 +1,2 @@
+opened_utc,closed_utc,pair,side,result,entry,exit,pnl_pct_after_fee,hours_held,funding_rate_avg,funding_est_pct,pnl_pct_after_funding
+2026-12-22 08:00,2026-12-24 08:00,XAU_USDT,SHORT,LOSS,3602.16,3652.6,-1.5603,48,0.000049,-0.0297,-1.5306
