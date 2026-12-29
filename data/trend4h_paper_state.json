@@ -1,1 +1,1 @@
-{"last_ts": {"XAU_USDT": 1798531200}, "open": {}}
+{"last_ts": {"XAU_USDT": 1798560000}, "open": {"XAU_USDT": {"side": "SHORT", "entry": 3569.69, "entry_ts": 1798545600, "be": false, "stop": 3638.5271428571427, "tgt": 3432.0157142857142, "funding_open": 0.000206}}}

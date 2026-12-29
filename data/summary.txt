@@ -2,4 +2,4 @@ closed trades: 2
 W/L/BE 0/2/0   avg/trade -1.224%   net on $582 notional -14.25 USD (after 0.16% fee)
 after estimated funding (2 trades): avg -1.208%   net -14.06 USD
   SHORT: 2 trades, net -14.25 USD
-open now: none
+open now: XAU_USDT SHORT @ 3569.69
