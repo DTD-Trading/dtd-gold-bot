@@ -1,2 +1,5 @@
-closed trades: 0
-open now: XAU_USDT SHORT @ 3602.16
+closed trades: 1
+W/L/BE 0/0/1   avg/trade +0.000%   net on $582 notional +0.00 USD (after 0.16% fee)
+after estimated funding (1 trades): avg +0.105%   net +0.61 USD
+  SHORT: 1 trades, net +0.00 USD
+open now: none
